@@ -1,0 +1,32 @@
+services:
+  ai-secretary:
+    build: .
+    image: ai-secretary-bot:local
+    container_name: ai-secretary-bot
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      AI_BOT_DATA_DIR: /data
+      TZ: Europe/Moscow
+    volumes:
+      - /var/lib/ai-secretary-bot:/data
+      - ./.env:/app/.env:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    healthcheck:
+      test: ["CMD", "python3", "/app/healthcheck.py"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

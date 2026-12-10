@@ -1,0 +1,7 @@
+.env
+.lock
+__pycache__/
+*.pyc
+state.sqlite3*
+poll-heartbeat
+.pytest_cache/
